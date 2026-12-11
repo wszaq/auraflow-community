@@ -1,0 +1,541 @@
+@import 'tailwindcss';
+
+/* Apple Liquid Glass design system (vendored from _WAJBKODING/liquid-glass-design-system).
+   tokens MUST load before components. Tailwind is kept for layout utilities only —
+   all material, colour, shape and type come from the --lg-* tokens / .lg-* classes. */
+@import './styles/liquid-glass/tokens.css' layer(base);
+@import './styles/liquid-glass/components.css' layer(components);
+
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/sora_variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  src: url('./fonts/chakra_petch_semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Offline subset of Aurora colors_and_type.css. Material roles adapt to the
+   resolved appearance before React mounts, including native form controls. */
+:root {
+  --aur-ink-1000: #05060a;
+  --aur-ink-900: #0a0b12;
+  --aur-ink-800: #11131c;
+  --aur-ink-700: #1a1d29;
+  --aur-ink-500: #3a3f54;
+  --aur-ink-400: #5a6079;
+  --aur-ink-300: #8a90a8;
+  --aur-bone-100: #fff;
+  --aur-bone-200: #f7f7f4;
+  --aur-bone-300: #edede8;
+  --aur-green: #2be38c;
+  --aur-green-2: #00b871;
+  --aur-error: #ff5470;
+  --aur-warn: #f5b544;
+  --lg-font: 'Sora', system-ui, -apple-system, sans-serif;
+  --lg-bg: light-dark(var(--aur-bone-200), var(--aur-ink-900));
+  --lg-bg-secondary: light-dark(var(--aur-bone-300), var(--aur-ink-800));
+  --lg-bg-tertiary: light-dark(var(--aur-bone-100), var(--aur-ink-700));
+  --lg-bg-grouped: var(--lg-bg);
+  --lg-label: light-dark(var(--aur-ink-1000), var(--aur-bone-200));
+  --lg-label-secondary: light-dark(var(--aur-ink-500), #c1c4d1);
+  --lg-label-tertiary: light-dark(var(--aur-ink-400), #a8adc2);
+  --lg-label-quaternary: var(--lg-label-tertiary);
+  --lg-green: light-dark(color-mix(in srgb, var(--aur-green-2) 43%, var(--aur-ink-1000)), var(--aur-green));
+  --lg-accent: var(--lg-green);
+  --aura-accent-fill: var(--lg-accent);
+  --aura-atmosphere: var(--aur-green);
+  --aura-detail: var(--aur-ink-300);
+  --aura-heading-color: var(--lg-label);
+  --lg-on-accent: light-dark(var(--aur-bone-100), var(--aur-ink-1000));
+  --lg-orange: light-dark(#744000, var(--aur-warn));
+  --lg-red: light-dark(#9e1837, var(--aur-error));
+  --lg-blue: light-dark(#155c81, #79d7f0);
+  --lg-purple: light-dark(#5834a5, #c4adff);
+  --lg-teal: light-dark(#14616c, #6ed9ce);
+  --lg-gray: var(--lg-label-secondary);
+  --lg-indigo: light-dark(#463898, #a9a2ff);
+  --lg-pink: light-dark(#8c2356, #ffa5c1);
+  --lg-mint: light-dark(#185b50, #83d9c3);
+  --lg-glass-clear-bg: color-mix(in srgb, var(--lg-bg-tertiary) 50%, transparent);
+  --lg-glass-thin-bg: color-mix(in srgb, var(--lg-bg-tertiary) 68%, transparent);
+  --lg-glass-regular-bg: color-mix(in srgb, var(--lg-bg-tertiary) 80%, transparent);
+  --lg-glass-thick-bg: color-mix(in srgb, var(--lg-bg-tertiary) 94%, transparent);
+  --lg-glass-chrome-bg: color-mix(in srgb, var(--lg-bg-secondary) 89%, transparent);
+  --lg-glass-edge: light-dark(#1a1d2929, #f7f7f432);
+  --lg-wallpaper: radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--aura-atmosphere) 16%, transparent), transparent 60%),
+    radial-gradient(ellipse at 98% 100%, color-mix(in srgb, var(--aura-detail) 15%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--lg-bg), var(--lg-bg-secondary));
+}
+.lg-btn--filled { background: var(--aura-accent-fill); color: var(--lg-on-accent); }
+.lg-title1, .lg-title2, .lg-title3, .lg-large-title {
+  font-family: 'Chakra Petch', 'Eurostile', var(--lg-font);
+  color: var(--aura-heading-color);
+}
+
+/* Palette changes only color roles. Glass and accessibility rules remain shared. */
+:root[data-palette='graphite-royal'] {
+  --lg-bg: light-dark(#f4f5f7, #0b0e12);
+  --lg-bg-secondary: light-dark(#e6e8ec, #141922);
+  --lg-bg-tertiary: light-dark(#ffffff, #141922);
+  --lg-label: light-dark(#0b0e12, #ffffff);
+  --lg-label-secondary: light-dark(#444b57, #aeb4bf);
+  --lg-label-tertiary: light-dark(#555d6b, #aeb4bf);
+  --aura-detail: #d4d6d7;
+  --aura-heading-color: light-dark(#3b414c, #d4d6d7);
+}
+:root[data-palette='charcoal-royal-orange'] {
+  --lg-bg: light-dark(#f6f5f3, #111214);
+  --lg-bg-secondary: light-dark(#e8e5e1, #222328);
+  --lg-bg-tertiary: light-dark(#ffffff, #222328);
+  --lg-label: light-dark(#111214, #f6f5f3);
+  --lg-label-secondary: light-dark(#4e4b49, #c4c1bf);
+  --lg-label-tertiary: light-dark(#605b57, #c4c1bf);
+  --aura-detail: #ffab68;
+  --aura-heading-color: light-dark(#7b3b08, #ffab68);
+  --lg-orange: light-dark(#7b3b08, #ffab68);
+}
+:root:is([data-palette='graphite-royal'], [data-palette='charcoal-royal-orange']) {
+  --aura-accent-fill: #4169e1;
+  --lg-accent: light-dark(#284bab, #9bb4ff);
+  --lg-on-accent: #ffffff;
+  --aura-atmosphere: #4169e1;
+  --lg-glass-edge: color-mix(in srgb, var(--aura-detail) 35%, transparent);
+}
+:is([data-palette='graphite-royal'], [data-palette='charcoal-royal-orange']) :is(.aura-cta, .aura-record__core) {
+  background: linear-gradient(180deg, var(--aura-accent-fill), color-mix(in srgb, var(--aura-accent-fill) 88%, black));
+}
+:is([data-palette='graphite-royal'], [data-palette='charcoal-royal-orange']) .aura-record--rec .aura-record__core {
+  background: var(--lg-red);
+  color: light-dark(#ffffff, #05060a);
+}
+:is([data-palette='graphite-royal'], [data-palette='charcoal-royal-orange']) :is(.lg-btn--filled, .aura-cta):hover {
+  filter: none;
+  background: color-mix(in srgb, var(--aura-accent-fill) 90%, black);
+}
+.aura-palette-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--lg-separator);
+  border-radius: var(--lg-radius-sm);
+  cursor: pointer;
+  accent-color: var(--lg-accent);
+}
+.aura-palette-choice:has(:checked) { border-color: var(--lg-accent); }
+.aura-palette-swatch {
+  margin-left: auto;
+  flex: 0 0 56px;
+  height: 24px;
+  border: 1px solid var(--lg-separator);
+  border-radius: 4px;
+}
+.aura-palette-swatch--green-glass { background: linear-gradient(110deg, #0a0b12 50%, #2be38c 50%); }
+.aura-palette-swatch--graphite-royal { background: linear-gradient(110deg, #141922 40%, #4169e1 40% 75%, #d4d6d7 75%); }
+.aura-palette-swatch--charcoal-royal-orange { background: linear-gradient(110deg, #222328 40%, #4169e1 40% 75%, #ffab68 75%); }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --lg-material-clear: none;
+    --lg-material-thin: none;
+    --lg-material-regular: none;
+    --lg-material-thick: none;
+    --lg-material-chrome: none;
+    --lg-glass-clear-bg: var(--lg-bg-tertiary);
+    --lg-glass-thin-bg: var(--lg-bg-tertiary);
+    --lg-glass-regular-bg: var(--lg-bg-tertiary);
+    --lg-glass-thick-bg: var(--lg-bg-tertiary);
+    --lg-glass-chrome-bg: var(--lg-bg-secondary);
+    --lg-wallpaper: var(--lg-bg);
+  }
+}
+
+.aura-theme-choice {
+  flex: 1 1 95px;
+  display: grid;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--lg-separator);
+  border-radius: var(--lg-radius-sm);
+  cursor: pointer;
+  accent-color: var(--lg-accent);
+}
+.aura-theme-choice:has(:checked) { border-color: var(--lg-accent); }
+.aura-theme-swatch {
+  display: block;
+  position: relative;
+  height: 45px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 12% 100%, color-mix(in srgb, var(--aura-atmosphere) 33%, transparent), transparent 75%), var(--aur-bone-300);
+}
+.aura-theme-swatch--dark { background-color: var(--aur-ink-800); }
+.aura-theme-swatch--system {
+  background: radial-gradient(ellipse at 12% 100%, color-mix(in srgb, var(--aura-atmosphere) 33%, transparent), transparent 75%),
+    linear-gradient(110deg, var(--aur-bone-300) 50%, var(--aur-ink-800) 50%);
+}
+.aura-theme-swatch::after {
+  content: '';
+  position: absolute;
+  inset: 9px 15%;
+  background: #ffffff30;
+  border: 1px solid #ffffff88;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px #05060a22;
+}
+
+/* Liquid Glass needs vivid content behind it to refract — the whole window is the
+   wallpaper layer; every glass surface floats above it. Adapts light/dark via tokens. */
+html,
+body {
+  min-height: 100vh;
+}
+body {
+  margin: 0;
+  background: var(--lg-wallpaper) fixed;
+  color: var(--lg-label);
+  font-family: var(--lg-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--lg-accent) 30%, transparent);
+}
+
+/* Thin, unobtrusive scrollbars in keeping with the macOS look. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--lg-fill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--lg-radius-capsule);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lg-fill-secondary);
+  background-clip: content-box;
+}
+
+/* Hidden-inset titlebar: the top toolbar is the window's drag region; interactive
+   controls inside it opt out so clicks/drag work. */
+.app-drag {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   AURAFLOW APP LAYER — "magic touch"  (NOT vendored; safe to edit here)
+   ----------------------------------------------------------------------------
+   Refinements on top of Liquid Glass: a consistent icon button, a record CTA
+   with presence, the live record visuals, visible focus, and gentle entrance
+   motion. Every value derives from the --lg-* tokens, so the emerald accent and
+   dark/light schemes stay coherent. Don't restyle the vendored .lg-* classes —
+   add app-scoped .aura-* classes instead.
+   ============================================================================ */
+
+/* Visible keyboard focus on every interactive control. */
+:where(button, a, input, textarea, [role='radio'], [role='tab'], [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--lg-accent) 75%, transparent);
+  outline-offset: 2px;
+}
+
+/* Content settles in on mount; staggered by inline animation-delay where useful. */
+@keyframes aura-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.aura-rise {
+  animation: aura-rise var(--lg-duration) var(--lg-ease) both;
+}
+
+/* Global processing strip: operational rather than promotional, with a narrow
+   accent rail that stays legible over both light and dark wallpapers. */
+.aura-job-banner {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--lg-accent) 34%, var(--lg-glass-edge));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--lg-accent) 12%, transparent);
+}
+.aura-job-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--lg-accent);
+}
+
+/* Floating capsule — focus mode's only chrome. The reading column has no header bar,
+   so the actions and the way out ride above the text instead of framing it. */
+.aura-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--lg-radius-capsule);
+  background: var(--lg-glass-chrome-bg);
+  backdrop-filter: var(--lg-material-thick);
+  -webkit-backdrop-filter: var(--lg-material-thick);
+  border: 1px solid var(--lg-glass-edge);
+  box-shadow: var(--lg-glass-shadow);
+  -webkit-app-region: no-drag;
+}
+.aura-capsule__sep {
+  width: 1px;
+  height: 22px;
+  flex: none;
+  background: var(--lg-separator);
+}
+
+/* Keycap — a shortcut hint inside the palette, sized to sit on one text line. */
+.aura-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--lg-glass-edge);
+  border-radius: 6px;
+  background: var(--lg-fill-tertiary);
+  font:
+    600 11px/1 var(--lg-font);
+  color: var(--lg-label-secondary);
+}
+
+/* Inspector tabs — an underline rather than a segmented control, because these
+   switch between companion views of the open meeting; they don't filter one list.
+   Sits flush in the 52px inspector header, so the height is that less its rule. */
+.aura-tab {
+  appearance: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  height: 51px;
+  padding: 0 2px;
+  font:
+    600 14px/1 var(--lg-font);
+  color: var(--lg-label-secondary);
+  -webkit-app-region: no-drag;
+  transition:
+    color var(--lg-duration-fast) var(--lg-ease),
+    border-color var(--lg-duration-fast) var(--lg-ease);
+}
+.aura-tab:hover {
+  color: var(--lg-label);
+}
+.aura-tab[aria-selected='true'] {
+  color: var(--lg-label);
+  border-bottom-color: var(--lg-accent);
+}
+
+/* Unified icon button — one shape for every glyph-free action (rows, header,
+   close). Rounded square (not capsule) so it reads as a tool control. */
+.aura-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--lg-radius-sm);
+  background: transparent;
+  color: var(--lg-label-secondary);
+  border: 1px solid transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition:
+    transform var(--lg-duration-fast) var(--lg-ease),
+    background var(--lg-duration-fast) var(--lg-ease),
+    color var(--lg-duration-fast) var(--lg-ease);
+}
+.aura-iconbtn:hover {
+  background: var(--lg-fill-secondary);
+  color: var(--lg-label);
+}
+.aura-iconbtn:active {
+  transform: scale(0.92);
+}
+.aura-iconbtn--danger:hover {
+  color: var(--lg-red);
+  background: color-mix(in srgb, var(--lg-red) 16%, transparent);
+}
+
+/* Record CTA — the one prominent button on the home screen. Filled accent with a
+   soft glow + top gloss; lifts on hover. */
+.aura-cta {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--lg-accent) 88%, white) 0%,
+    var(--lg-accent) 100%
+  );
+  color: var(--lg-on-accent);
+  border: 1px solid color-mix(in srgb, var(--lg-accent) 55%, transparent);
+  box-shadow:
+    0 8px 22px color-mix(in srgb, var(--lg-accent) 36%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.aura-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 12px 28px color-mix(in srgb, var(--lg-accent) 46%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.aura-cta:active {
+  transform: scale(0.99);
+}
+
+/* ---- The signature: a live record control + waveform ---- */
+.aura-record {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--lg-on-accent);
+  --aura-level: 0;
+}
+.aura-record__core {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 34%,
+    color-mix(in srgb, var(--lg-accent) 80%, white) 0%,
+    var(--lg-accent) 58%,
+    color-mix(in srgb, var(--lg-accent) 72%, black) 100%
+  );
+  box-shadow:
+    0 12px 30px color-mix(in srgb, var(--lg-accent) 42%, transparent),
+    inset 0 2px 6px rgba(255, 255, 255, 0.3),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.22);
+  transition:
+    transform var(--lg-duration-fast) var(--lg-ease),
+    background var(--lg-duration) var(--lg-ease);
+}
+.aura-record:hover .aura-record__core {
+  transform: translateY(-1px);
+}
+.aura-record:active .aura-record__core {
+  transform: scale(0.96);
+}
+/* Level-reactive halo ring; grows with the mic input while recording. */
+.aura-record::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--lg-accent) 38%, transparent);
+  transform: scale(calc(1 + var(--aura-level) * 0.5));
+  opacity: calc(0.32 + var(--aura-level) * 0.5);
+  transition:
+    transform 90ms linear,
+    opacity 90ms linear;
+  pointer-events: none;
+}
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.6;
+  }
+}
+.aura-record--idle::before {
+  animation: aura-breathe 2.6s var(--lg-ease) infinite;
+}
+.aura-record--rec .aura-record__core {
+  background: radial-gradient(
+    circle at 50% 34%,
+    color-mix(in srgb, var(--lg-red) 80%, white) 0%,
+    var(--lg-red) 58%,
+    color-mix(in srgb, var(--lg-red) 72%, black) 100%
+  );
+  box-shadow:
+    0 10px 28px color-mix(in srgb, var(--lg-red) 46%, transparent),
+    inset 0 2px 5px rgba(255, 255, 255, 0.4),
+    inset 0 -7px 15px rgba(0, 0, 0, 0.24);
+}
+.aura-record--rec::before {
+  border-color: color-mix(in srgb, var(--lg-red) 42%, transparent);
+}
+.aura-record[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.aura-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 44px;
+  width: 100%;
+  max-width: 480px;
+}
+.aura-wave__bar {
+  width: 3px;
+  height: 100%;
+  border-radius: var(--lg-radius-capsule);
+  background: color-mix(in srgb, var(--lg-accent) 60%, transparent);
+  transform: scaleY(0.06);
+  transform-origin: center;
+  transition: transform 120ms var(--lg-ease);
+}
+
+/* Blinking caret on the live partial transcript — the "it's listening" cue. */
+@keyframes aura-caret {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.aura-caret::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--lg-accent);
+  animation: aura-caret 1s steps(1) infinite;
+}

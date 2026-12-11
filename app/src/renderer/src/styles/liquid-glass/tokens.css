@@ -1,0 +1,195 @@
+/* ============================================================================
+   APPLE LIQUID GLASS — DESIGN TOKENS  (vendored copy)
+   ----------------------------------------------------------------------------
+   Source of truth lives OUTSIDE this repo at:
+     _WAJBKODING/liquid-glass-design-system/tokens.css
+   This is a vendored copy so the Electron renderer (CSP style-src 'self') can
+   bundle it. Do NOT edit here — change the canonical file, then re-copy.
+   See _WAJBKODING/liquid-glass-design-system/SKILL.md for the rules.
+
+   Apple's "Liquid Glass" design language (iOS 26 / iPadOS 26 / macOS 26 Tahoe,
+   WWDC 2025). A translucent MATERIAL above content: blurs + saturates what's
+   behind it, carries a specular edge + inner highlight, floats on a soft shadow,
+   adapts to light/dark. Tokens namespaced --lg-*. LIGHT is the default; DARK
+   applies via prefers-color-scheme or [data-lg-theme="dark"] / .lg-dark.
+   Glass needs vivid content behind it to refract — never over a flat fill.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- GLASS MATERIAL (light) ---------- */
+  --lg-material-clear:   blur(10px) saturate(150%);
+  --lg-material-thin:    blur(14px) saturate(160%);
+  --lg-material-regular: blur(20px) saturate(180%);
+  --lg-material-thick:   blur(32px) saturate(190%);
+  --lg-material-chrome:  blur(40px) saturate(200%);
+
+  --lg-glass-clear-bg:    rgba(255, 255, 255, 0.18);
+  --lg-glass-thin-bg:     rgba(255, 255, 255, 0.42);
+  --lg-glass-regular-bg:  rgba(255, 255, 255, 0.60);
+  --lg-glass-thick-bg:    rgba(255, 255, 255, 0.74);
+  --lg-glass-chrome-bg:   rgba(245, 245, 248, 0.82);
+
+  --lg-glass-edge:        rgba(255, 255, 255, 0.55);   /* specular rim border   */
+  --lg-glass-highlight:   inset 0 1px 0 rgba(255, 255, 255, 0.70); /* top gloss */
+  --lg-glass-inner-shade: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  --lg-glass-shadow:      0 8px 30px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.10);
+  --lg-glass-dim:         rgba(0, 0, 0, 0.18);          /* legibility scrim under Clear */
+
+  /* ---------- SYSTEM COLOURS (Apple HIG — light) ---------- */
+  --lg-blue:   #007AFF;  --lg-green:  #34C759;  --lg-indigo: #5856D6;
+  --lg-orange: #FF9500;  --lg-pink:   #FF2D55;  --lg-purple: #AF52DE;
+  --lg-red:    #FF3B30;  --lg-teal:   #30B0C7;  --lg-yellow: #FFCC00;
+  --lg-mint:   #00C7BE;  --lg-cyan:   #32ADE6;  --lg-brown:  #A2845E;
+  --lg-gray:   #8E8E93;
+  --lg-accent: var(--lg-blue);          /* default tint — recolour per surface  */
+
+  /* ---------- LABEL COLOURS (light) ---------- */
+  --lg-label:            rgba(0, 0, 0, 1);
+  --lg-label-secondary:  rgba(60, 60, 67, 0.60);
+  --lg-label-tertiary:   rgba(60, 60, 67, 0.30);
+  --lg-label-quaternary: rgba(60, 60, 67, 0.18);
+
+  /* ---------- FILL COLOURS (controls on a surface — light) ---------- */
+  --lg-fill:            rgba(120, 120, 128, 0.20);
+  --lg-fill-secondary:  rgba(120, 120, 128, 0.16);
+  --lg-fill-tertiary:   rgba(118, 118, 128, 0.12);
+  --lg-fill-quaternary: rgba(116, 116, 128, 0.08);
+
+  /* ---------- BACKGROUNDS (light) ---------- */
+  --lg-bg:            #FFFFFF;
+  --lg-bg-secondary:  #F2F2F7;
+  --lg-bg-tertiary:   #FFFFFF;
+  --lg-bg-grouped:    #F2F2F7;
+  --lg-separator:     rgba(60, 60, 67, 0.29);
+  --lg-separator-opaque: #C6C6C8;
+
+  /* Wallpaper behind the glass (content layer). Vivid by design.              */
+  --lg-wallpaper: radial-gradient(1200px 800px at 12% 8%, #FFE7C2 0%, transparent 55%),
+                  radial-gradient(1100px 900px at 88% 0%, #C9E0FF 0%, transparent 55%),
+                  radial-gradient(1200px 1000px at 70% 100%, #F3C9FF 0%, transparent 55%),
+                  linear-gradient(135deg, #EAF1FF 0%, #FFF4F0 100%);
+
+  /* ---------- TYPOGRAPHY (SF Pro — Apple system typeface) ---------- */
+  --lg-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --lg-font-rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+
+  /* size / line-height / weight / tracking — Apple Dynamic Type (Large) ramp  */
+  --lg-text-large-title-size: 34px; --lg-text-large-title-line: 41px; --lg-text-large-title-weight: 700; --lg-text-large-title-tracking: 0.4px;
+  --lg-text-title1-size: 28px; --lg-text-title1-line: 34px; --lg-text-title1-weight: 700; --lg-text-title1-tracking: 0.36px;
+  --lg-text-title2-size: 22px; --lg-text-title2-line: 28px; --lg-text-title2-weight: 700; --lg-text-title2-tracking: 0.35px;
+  --lg-text-title3-size: 20px; --lg-text-title3-line: 25px; --lg-text-title3-weight: 600; --lg-text-title3-tracking: 0.38px;
+  --lg-text-headline-size: 17px; --lg-text-headline-line: 22px; --lg-text-headline-weight: 600; --lg-text-headline-tracking: -0.43px;
+  --lg-text-body-size: 17px; --lg-text-body-line: 22px; --lg-text-body-weight: 400; --lg-text-body-tracking: -0.43px;
+  --lg-text-callout-size: 16px; --lg-text-callout-line: 21px; --lg-text-callout-weight: 400; --lg-text-callout-tracking: -0.31px;
+  --lg-text-subhead-size: 15px; --lg-text-subhead-line: 20px; --lg-text-subhead-weight: 400; --lg-text-subhead-tracking: -0.23px;
+  --lg-text-footnote-size: 13px; --lg-text-footnote-line: 18px; --lg-text-footnote-weight: 400; --lg-text-footnote-tracking: -0.08px;
+  --lg-text-caption1-size: 12px; --lg-text-caption1-line: 16px; --lg-text-caption1-weight: 400; --lg-text-caption1-tracking: 0;
+  --lg-text-caption2-size: 11px; --lg-text-caption2-line: 13px; --lg-text-caption2-weight: 400; --lg-text-caption2-tracking: 0.07px;
+
+  /* ---------- SHAPE (continuous corners; nest concentrically) ---------- */
+  --lg-radius-xs: 6px;
+  --lg-radius-sm: 10px;
+  --lg-radius-md: 14px;
+  --lg-radius-lg: 20px;
+  --lg-radius-xl: 28px;
+  --lg-radius-capsule: 9999px;
+
+  /* ---------- SPACING (4 / 8 grid) ---------- */
+  --lg-space-1: 4px;  --lg-space-2: 8px;  --lg-space-3: 12px; --lg-space-4: 16px;
+  --lg-space-5: 20px; --lg-space-6: 24px; --lg-space-8: 32px; --lg-space-10: 40px;
+  --lg-space-12: 48px; --lg-space-16: 64px;
+
+  /* ---------- MOTION (iOS spring-ish) ---------- */
+  --lg-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --lg-duration-fast: 200ms;
+  --lg-duration: 350ms;
+}
+
+/* ---------- DARK scheme ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-lg-theme="light"]):not(.lg-light) {
+    color-scheme: dark;
+
+    --lg-glass-clear-bg:    rgba(28, 28, 30, 0.30);
+    --lg-glass-thin-bg:     rgba(28, 28, 30, 0.46);
+    --lg-glass-regular-bg:  rgba(40, 40, 44, 0.55);
+    --lg-glass-thick-bg:    rgba(28, 28, 30, 0.72);
+    --lg-glass-chrome-bg:   rgba(18, 18, 20, 0.82);
+    --lg-glass-edge:        rgba(255, 255, 255, 0.18);
+    --lg-glass-highlight:   inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --lg-glass-inner-shade: inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+    --lg-glass-shadow:      0 10px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    --lg-blue:   #0A84FF;  --lg-green:  #30D158;  --lg-indigo: #5E5CE6;
+    --lg-orange: #FF9F0A;  --lg-pink:   #FF375F;  --lg-purple: #BF5AF2;
+    --lg-red:    #FF453A;  --lg-teal:   #40CBE0;  --lg-yellow: #FFD60A;
+    --lg-mint:   #66D4CF;  --lg-cyan:   #64D2FF;  --lg-brown:  #AC8E68;
+    --lg-gray:   #8E8E93;
+
+    --lg-label:            rgba(255, 255, 255, 1);
+    --lg-label-secondary:  rgba(235, 235, 245, 0.60);
+    --lg-label-tertiary:   rgba(235, 235, 245, 0.30);
+    --lg-label-quaternary: rgba(235, 235, 245, 0.16);
+
+    --lg-fill:            rgba(120, 120, 128, 0.36);
+    --lg-fill-secondary:  rgba(120, 120, 128, 0.32);
+    --lg-fill-tertiary:   rgba(118, 118, 128, 0.24);
+    --lg-fill-quaternary: rgba(116, 116, 128, 0.18);
+
+    --lg-bg:            #000000;
+    --lg-bg-secondary:  #1C1C1E;
+    --lg-bg-tertiary:   #2C2C2E;
+    --lg-bg-grouped:    #000000;
+    --lg-separator:     rgba(84, 84, 88, 0.65);
+    --lg-separator-opaque: #38383A;
+
+    --lg-wallpaper: radial-gradient(1200px 800px at 12% 8%, #3A1D5C 0%, transparent 55%),
+                    radial-gradient(1100px 900px at 88% 0%, #0B2A66 0%, transparent 55%),
+                    radial-gradient(1200px 1000px at 70% 100%, #5C1C44 0%, transparent 55%),
+                    linear-gradient(135deg, #0B1020 0%, #1A0E1E 100%);
+  }
+}
+
+[data-lg-theme="dark"], .lg-dark {
+  color-scheme: dark;
+
+  --lg-glass-clear-bg:    rgba(28, 28, 30, 0.30);
+  --lg-glass-thin-bg:     rgba(28, 28, 30, 0.46);
+  --lg-glass-regular-bg:  rgba(40, 40, 44, 0.55);
+  --lg-glass-thick-bg:    rgba(28, 28, 30, 0.72);
+  --lg-glass-chrome-bg:   rgba(18, 18, 20, 0.82);
+  --lg-glass-edge:        rgba(255, 255, 255, 0.18);
+  --lg-glass-highlight:   inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --lg-glass-inner-shade: inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+  --lg-glass-shadow:      0 10px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  --lg-blue:   #0A84FF;  --lg-green:  #30D158;  --lg-indigo: #5E5CE6;
+  --lg-orange: #FF9F0A;  --lg-pink:   #FF375F;  --lg-purple: #BF5AF2;
+  --lg-red:    #FF453A;  --lg-teal:   #40CBE0;  --lg-yellow: #FFD60A;
+  --lg-mint:   #66D4CF;  --lg-cyan:   #64D2FF;  --lg-brown:  #AC8E68;
+  --lg-gray:   #8E8E93;
+
+  --lg-label:            rgba(255, 255, 255, 1);
+  --lg-label-secondary:  rgba(235, 235, 245, 0.60);
+  --lg-label-tertiary:   rgba(235, 235, 245, 0.30);
+  --lg-label-quaternary: rgba(235, 235, 245, 0.16);
+
+  --lg-fill:            rgba(120, 120, 128, 0.36);
+  --lg-fill-secondary:  rgba(120, 120, 128, 0.32);
+  --lg-fill-tertiary:   rgba(118, 118, 128, 0.24);
+  --lg-fill-quaternary: rgba(116, 116, 128, 0.18);
+
+  --lg-bg:            #000000;
+  --lg-bg-secondary:  #1C1C1E;
+  --lg-bg-tertiary:   #2C2C2E;
+  --lg-bg-grouped:    #000000;
+  --lg-separator:     rgba(84, 84, 88, 0.65);
+  --lg-separator-opaque: #38383A;
+
+  --lg-wallpaper: radial-gradient(1200px 800px at 12% 8%, #3A1D5C 0%, transparent 55%),
+                  radial-gradient(1100px 900px at 88% 0%, #0B2A66 0%, transparent 55%),
+                  radial-gradient(1200px 1000px at 70% 100%, #5C1C44 0%, transparent 55%),
+                  linear-gradient(135deg, #0B1020 0%, #1A0E1E 100%);
+}

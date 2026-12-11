@@ -1,0 +1,134 @@
+/* ============================================================================
+   APPLE LIQUID GLASS — COMPONENTS  (vendored copy)
+   ----------------------------------------------------------------------------
+   Source of truth: _WAJBKODING/liquid-glass-design-system/components.css
+   Vendored so the Electron renderer can bundle it. Do NOT edit here — change the
+   canonical file, then re-copy. Import AFTER tokens.css.
+
+   The .lg-glass primitive is the material: translucent fill + backdrop blur &
+   saturation + specular rim (border) + inner gloss + floating shadow. Everything
+   else layers on top. Glass needs vivid content behind it to refract.
+   ============================================================================ */
+
+/* ---------- Glass material primitive ---------- */
+.lg-glass {
+  position: relative;
+  background: var(--lg-glass-regular-bg);
+  -webkit-backdrop-filter: var(--lg-material-regular);
+  backdrop-filter: var(--lg-material-regular);
+  border: 1px solid var(--lg-glass-edge);
+  border-radius: var(--lg-radius-lg);
+  box-shadow: var(--lg-glass-shadow), var(--lg-glass-highlight), var(--lg-glass-inner-shade);
+  color: var(--lg-label);
+}
+.lg-glass--clear  { background: var(--lg-glass-clear-bg);  -webkit-backdrop-filter: var(--lg-material-clear);  backdrop-filter: var(--lg-material-clear); }
+.lg-glass--thin   { background: var(--lg-glass-thin-bg);   -webkit-backdrop-filter: var(--lg-material-thin);   backdrop-filter: var(--lg-material-thin); }
+.lg-glass--thick  { background: var(--lg-glass-thick-bg);  -webkit-backdrop-filter: var(--lg-material-thick);  backdrop-filter: var(--lg-material-thick); }
+.lg-glass--chrome { background: var(--lg-glass-chrome-bg); -webkit-backdrop-filter: var(--lg-material-chrome); backdrop-filter: var(--lg-material-chrome); }
+/* Clear over media wants a legibility scrim — add .lg-glass--dim on a child or the panel */
+.lg-glass--dim::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--lg-glass-dim); z-index: 0; }
+.lg-glass--dim > * { position: relative; z-index: 1; }
+
+/* ---------- Type helpers ---------- */
+.lg-large-title { font: var(--lg-text-large-title-weight) var(--lg-text-large-title-size)/var(--lg-text-large-title-line) var(--lg-font); letter-spacing: var(--lg-text-large-title-tracking); }
+.lg-title1 { font: var(--lg-text-title1-weight) var(--lg-text-title1-size)/var(--lg-text-title1-line) var(--lg-font); letter-spacing: var(--lg-text-title1-tracking); }
+.lg-title2 { font: var(--lg-text-title2-weight) var(--lg-text-title2-size)/var(--lg-text-title2-line) var(--lg-font); letter-spacing: var(--lg-text-title2-tracking); }
+.lg-title3 { font: var(--lg-text-title3-weight) var(--lg-text-title3-size)/var(--lg-text-title3-line) var(--lg-font); letter-spacing: var(--lg-text-title3-tracking); }
+.lg-headline { font: var(--lg-text-headline-weight) var(--lg-text-headline-size)/var(--lg-text-headline-line) var(--lg-font); letter-spacing: var(--lg-text-headline-tracking); }
+.lg-body { font: var(--lg-text-body-weight) var(--lg-text-body-size)/var(--lg-text-body-line) var(--lg-font); letter-spacing: var(--lg-text-body-tracking); }
+.lg-footnote { font: var(--lg-text-footnote-weight) var(--lg-text-footnote-size)/var(--lg-text-footnote-line) var(--lg-font); color: var(--lg-label-secondary); }
+
+/* ---------- Buttons (capsule) ---------- */
+.lg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 22px; border: 1px solid transparent; cursor: pointer;
+  border-radius: var(--lg-radius-capsule);
+  font: var(--lg-text-headline-weight) var(--lg-text-headline-size)/1 var(--lg-font);
+  letter-spacing: var(--lg-text-headline-tracking);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--lg-duration-fast) var(--lg-ease), filter var(--lg-duration-fast) var(--lg-ease), background var(--lg-duration-fast) var(--lg-ease);
+}
+.lg-btn:active { transform: scale(0.96); }
+.lg-btn[disabled] { opacity: .4; cursor: not-allowed; transform: none; }
+.lg-btn .lg-icon { width: 20px; height: 20px; }
+
+/* Prominent filled — the accent tint */
+.lg-btn--filled { background: var(--lg-accent); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.lg-btn--filled:hover { filter: brightness(1.06); }
+/* Glass button — the material itself */
+.lg-btn--glass {
+  background: var(--lg-glass-regular-bg); color: var(--lg-label);
+  -webkit-backdrop-filter: var(--lg-material-regular); backdrop-filter: var(--lg-material-regular);
+  border-color: var(--lg-glass-edge);
+  box-shadow: var(--lg-glass-shadow), var(--lg-glass-highlight);
+}
+.lg-btn--glass:hover { filter: brightness(1.04); }
+/* Tinted — soft fill, accent label */
+.lg-btn--tinted { background: var(--lg-fill); color: var(--lg-accent); }
+.lg-btn--tinted:hover { background: var(--lg-fill-secondary); }
+/* Plain — text only */
+.lg-btn--plain { background: transparent; color: var(--lg-accent); height: auto; padding: 6px 8px; }
+.lg-btn--plain:hover { opacity: .7; }
+
+/* ---------- Card ---------- */
+.lg-card { padding: var(--lg-space-6); border-radius: var(--lg-radius-lg); }
+.lg-card h3 { margin: 0 0 var(--lg-space-2); }
+
+/* ---------- Floating toolbar / tab bar ---------- */
+.lg-toolbar {
+  display: inline-flex; align-items: center; gap: var(--lg-space-2);
+  padding: 8px; border-radius: var(--lg-radius-capsule);
+  background: var(--lg-glass-regular-bg);
+  -webkit-backdrop-filter: var(--lg-material-regular); backdrop-filter: var(--lg-material-regular);
+  border: 1px solid var(--lg-glass-edge);
+  box-shadow: var(--lg-glass-shadow), var(--lg-glass-highlight);
+}
+.lg-tabbar { display: inline-flex; gap: 4px; padding: 6px; border-radius: var(--lg-radius-capsule); }
+.lg-tab {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border: none; background: transparent; cursor: pointer; border-radius: var(--lg-radius-capsule);
+  color: var(--lg-label-secondary); font: 600 15px/1 var(--lg-font);
+  transition: background var(--lg-duration-fast) var(--lg-ease), color var(--lg-duration-fast);
+}
+.lg-tab--active { background: var(--lg-glass-thick-bg); color: var(--lg-label); box-shadow: var(--lg-glass-highlight), 0 1px 3px rgba(0,0,0,.12); }
+.lg-tab .lg-icon { width: 20px; height: 20px; }
+
+/* ---------- Segmented control ---------- */
+.lg-segmented { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--lg-radius-sm); background: var(--lg-fill-tertiary); }
+.lg-segmented button { border: none; background: transparent; cursor: pointer; padding: 6px 16px; border-radius: calc(var(--lg-radius-sm) - 3px); color: var(--lg-label); font: 600 14px/1 var(--lg-font); }
+.lg-segmented button[aria-selected="true"] { background: var(--lg-glass-thick-bg); box-shadow: 0 1px 3px rgba(0,0,0,.14), var(--lg-glass-highlight); }
+
+/* ---------- Chip / badge ---------- */
+.lg-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border-radius: var(--lg-radius-capsule); background: var(--lg-fill); color: var(--lg-label); font: 600 14px/1 var(--lg-font); }
+.lg-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--lg-radius-capsule); background: var(--lg-red); color: #fff; font: 700 12px/1 var(--lg-font); }
+
+/* ---------- Text field ---------- */
+.lg-field { display: inline-flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.lg-field > label { font: 600 13px/1 var(--lg-font); color: var(--lg-label-secondary); }
+.lg-input {
+  height: 44px; padding: 0 14px; width: 100%; box-sizing: border-box;
+  font: 400 17px/1.2 var(--lg-font); color: var(--lg-label);
+  background: var(--lg-fill-tertiary); border: 1px solid transparent; border-radius: var(--lg-radius-sm);
+  transition: border-color var(--lg-duration-fast) var(--lg-ease), background var(--lg-duration-fast);
+}
+.lg-input::placeholder { color: var(--lg-label-tertiary); }
+.lg-input:focus { outline: none; border-color: var(--lg-accent); background: var(--lg-bg-tertiary); }
+
+/* ---------- Switch (iOS toggle) ---------- */
+.lg-switch { position: relative; display: inline-block; width: 51px; height: 31px; flex: none; }
+.lg-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.lg-switch .lg-track { position: absolute; inset: 0; border-radius: var(--lg-radius-capsule); background: var(--lg-fill); transition: background var(--lg-duration) var(--lg-ease); }
+.lg-switch .lg-knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25); transition: transform var(--lg-duration) var(--lg-ease); }
+.lg-switch input:checked ~ .lg-track { background: var(--lg-green); }
+.lg-switch input:checked ~ .lg-knob { transform: translateX(20px); }
+
+/* ---------- Grouped inset list ---------- */
+.lg-list { border-radius: var(--lg-radius-md); overflow: hidden; }
+.lg-list-item { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 10px 16px; color: var(--lg-label); font: 400 17px/1.25 var(--lg-font); border-bottom: 1px solid var(--lg-separator); }
+.lg-list-item:last-child { border-bottom: none; }
+.lg-list-item small { display: block; color: var(--lg-label-secondary); font-size: 14px; }
+.lg-list-item .lg-trailing { margin-left: auto; color: var(--lg-label-tertiary); }
+
+/* ---------- Sheet ---------- */
+.lg-sheet { border-radius: var(--lg-radius-xl) var(--lg-radius-xl) 0 0; padding: var(--lg-space-6); }
+.lg-grabber { width: 36px; height: 5px; border-radius: var(--lg-radius-capsule); background: var(--lg-label-tertiary); margin: 0 auto var(--lg-space-4); }

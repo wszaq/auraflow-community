@@ -1,0 +1,32 @@
+# AuraFlow backend deps. Heavy engine/LLM deps are added per-task:
+#   Task 5 (Parakeet): parakeet-mlx
+#   Task 6 (LLM): httpx  (Ollama is an external prerequisite)
+fastapi>=0.115,<0.117
+uvicorn[standard]>=0.30,<0.35
+
+# Task 2 — Whisper streaming engine (pulls torch, numpy, tiktoken). macOS only: Windows
+# defaults to faster-whisper (CTranslate2, below) and torch's ~1GB footprint would otherwise
+# double the size (and self-extraction time) of the Windows portable exe for no benefit.
+openai-whisper>=20240930 ; sys_platform == "darwin"
+
+# Task 5 — NVIDIA Parakeet engine (MLX, Apple Silicon only)
+parakeet-mlx>=0.3 ; sys_platform == "darwin"
+
+# Post-stop high-quality re-transcription — Whisper large-v3-turbo via MLX/Metal (Apple Silicon
+# only, like parakeet-mlx). Runs in a subprocess (engines/mlx_whisper_transcribe.py), so it is
+# never imported at backend startup on non-darwin. Windows uses faster-whisper large-v3 instead.
+mlx-whisper>=0.4 ; sys_platform == "darwin"
+
+# Windows default STT engine (CTranslate2, cross-platform, CPU int8)
+faster-whisper>=1.0
+
+# Task 6 — Ollama client (Gemma). Ollama itself is an external prerequisite.
+httpx>=0.27
+
+# Diarization — post-hoc speaker diarization (sherpa-onnx ONNX models; CoreML/CPU on Apple
+# Silicon). Verified to coexist with the installed torch 2.12 / numpy 2.4.
+onnxruntime>=1.27
+sherpa-onnx>=1.13
+
+# Tests
+pytest>=8
