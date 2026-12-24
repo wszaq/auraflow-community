@@ -161,11 +161,9 @@ def build_summary_schema(sections: list[str]) -> dict:
 
 
 def vault_report_system(template: str, speakers: list[str], language: str | None, length: str) -> str:
-    report = VAULT_TEMPLATES[template]["prompt"].removeprefix("Write the output in clear English. ")
-    report = report.replace("in concise English", "concisely").replace("Use English and a direct", "Use a direct")
     locale = {"pl": "Polish", "en": "English"}.get(language, "the transcript's language")
     return "\n".join(filter(None, (
-        report,
+        VAULT_TEMPLATES[template]["prompt"],
         f"Use {locale} for the whole report, including headings.",
         "Only attribute a task to someone who accepted it or was explicitly assigned it.",
         "Quote the source words for each commitment. If none was made, write Not stated.",
