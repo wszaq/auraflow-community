@@ -210,7 +210,7 @@ def test_default_summary_uses_detected_vault_prompt_and_saves_report(monkeypatch
 
     async def generate(messages, **kwargs):
         if kwargs.get("fmt") is None:
-            assert "## Release and recovery" in messages[0]["content"]
+            assert "## Testing and rollout" in messages[0]["content"]
             return report
         assert set(kwargs["fmt"]["properties"]) == {"action_items"}
         return json.dumps({"action_items": []})
